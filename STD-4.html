@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <title>કવિ સુંદરમ પ્રાથમિક શાળા - રિઝલ્ટ</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f0f4f7; padding: 20px; }
+        .main-container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); border-top: 10px solid #d35400; }
+        .school-header { text-align: center; border: 4px double #2c3e50; padding: 15px; margin-bottom: 25px; background-color: #fffaf0; }
+        .school-name { color: #d35400; font-size: 30px; font-weight: bold; margin: 0; }
+        .search-area { background: #e8f6f3; padding: 20px; border-radius: 10px; text-align: center; margin-bottom: 25px; border: 1px solid #1abc9c; }
+        input { padding: 12px; width: 140px; font-size: 18px; border: 2px solid #3498db; border-radius: 5px; text-align: center; }
+        button { padding: 12px 25px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 16px; margin-left: 10px; }
+        
+        #resultDisplay { display: none; border: 2px solid #333; padding: 30px; background: #fff; }
+        .report-header { text-align: center; text-decoration: underline; font-size: 24px; margin-bottom: 20px; font-weight: bold; }
+        .stu-info { width: 100%; font-size: 18px; margin-bottom: 20px; line-height: 1.6; }
+        .grade-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .grade-table th, .grade-table td { border: 1px solid #333; padding: 12px; text-align: center; font-size: 18px; }
+        .grade-table th { background: #f2f2f2; }
+        .result-summary { margin-top: 25px; display: flex; justify-content: space-around; background: #f1c40f; padding: 15px; font-weight: bold; border-radius: 5px; font-size: 18px; }
+        .footer { display: flex; justify-content: space-between; margin-top: 60px; font-weight: bold; }
+        .sign-line { border-top: 1px solid #333; width: 150px; text-align: center; padding-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="school-header">
+        <h1 class="school-name">કવિ સુંદરમ પ્રાથમિક શાળા (સવાર)</h1>
+        <p style="font-size: 18px; font-weight: bold; margin-top: 5px;">ફતેપુરા શાળા નં-૧૩, ધોરણ-૪ | ૨૦૨૫-૨૬</p>
+    </div>
+
+    <div class="search-area">
+        <strong>વિદ્યાર્થી રોલ નંબર (1 થી 48):</strong> <br><br>
+        <input type="number" id="rollInput" placeholder="નંબર">
+        <button onclick="generateResult()">રિઝલ્ટ કાર્ડ જુઓ</button>
+    </div>
+
+    <div id="resultDisplay">
+        <div class="report-header">વિદ્યાર્થી પ્રગતિ પત્રક (C)</div>
+        <table class="stu-info">
+            <tr>
+                <td><strong>નામ:</strong> <span id="nameLabel"></span></td>
+                <td style="text-align: right;"><strong>રોલ નંબર:</strong> <span id="rollLabel"></span></td>
+            </tr>
+            <tr>
+                <td><strong>G.R. નંબર:</strong> <span id="grLabel"></span></td>
+                <td style="text-align: right;"><strong>વર્ગ:</strong> ધોરણ-૪</td>
+            </tr>
+        </table>
+
+        <table class="grade-table">
+            <thead>
+                <tr>
+                    <th>વિષય</th>
+                    <th>પ્રથમ સત્ર</th>
+                    <th>દ્વિતીય સત્ર</th>
+                    <th>એકંદર ગ્રેડ</th>
+                </tr>
+            </thead>
+            <tbody id="gradeRows"></tbody>
+        </table>
+
+        <div class="result-summary">
+            <div>કુલ ગુણ: <span id="totalLabel"></span> / 1100</div>
+            <div>ટકાવારી: <span id="percLabel"></span>%</div>
+            <div>પરિણામ: <span id="gradeLabel"></span> (Pass)</div>
+        </div>
+
+        <div class="footer">
+            <div class="sign-line">વર્ગ શિક્ષક</div>
+            <div class="sign-line">વાલીની સહી</div>
+            <div class="sign-line">આચાર્યની સહી</div>
+        </div>
+    </div>
+</div>
+
+<script>
+const studentData = {
+"1":{"n":"MOHAMMADSALIK SHEKH","gr":"5248","e":"B","v":"B","g":"B","m":"B","h":"B","t":"801","p":"72.82"},
+"2":{"n":"MOHAMMADARSH PATHAN","gr":"5558","e":"C","v":"B","g":"C","m":"B","h":"B","t":"766","p":"69.64"},
+"3":{"n":"MOHAMADFAIYAZ GARASIYA","gr":"5598","e":"B","v":"C","g":"C","m":"C","h":"D","t":"713","p":"64.82"},
+"4":{"n":"ADNAN PATHAN","gr":"5272","e":"A","v":"A","g":"A","m":"B","h":"A","t":"913","p":"83.00"},
+"5":{"n":"ANAS PATHAN","gr":"5239","e":"C","v":"C","g":"C","m":"C","h":"D","t":"650","p":"59.09"},
+"6":{"n":"MUHAMMAD MUBIN SHEKH","gr":"5603","e":"B","v":"B","g":"B","m":"B","h":"A","t":"825","p":"75.00"},
+"7":{"n":"IMRAN MALEK","gr":"5263","e":"B","v":"B","g":"B","m":"B","h":"B","t":"830","p":"75.45"},
+"8":{"n":"MOHAMMADAMAN MIRASI","gr":"5237","e":"B","v":"B","g":"C","m":"B","h":"B","t":"756","p":"68.73"},
+"9":{"n":"SUFIYANKHAN PATHAN","gr":"5256","e":"C","v":"B","g":"C","m":"B","h":"A","t":"741","p":"67.36"},
+"10":{"n":"SHAHABAJ PATHAN","gr":"5244","e":"D","v":"C","g":"D","m":"D","h":"B","t":"543","p":"49.36"},
+"11":{"n":"ASHIF PATHAN","gr":"5267","e":"D","v":"D","g":"D","m":"C","h":"A","t":"571","p":"51.91"},
+"12":{"n":"ZISHAN PATHAN","gr":"5305","e":"A","v":"A","g":"A","m":"A","h":"A","t":"1001","p":"91.00"},
+"13":{"n":"TOFIK MANJRIVALA","gr":"5262","e":"A","v":"B","g":"B","m":"B","h":"A","t":"868","p":"78.91"},
+"14":{"n":"FAIJANKHAN PATHAN","gr":"5273","e":"A","v":"A","g":"B","m":"A","h":"A","t":"921","p":"83.73"},
+"15":{"n":"DUDHWALA HAMZA MOHAMMAD","gr":"5575","e":"B","v":"B","g":"C","m":"B","h":"B","t":"810","p":"73.64"},
+"16":{"n":"AHAD MALEK","gr":"5265","e":"B","v":"A","g":"B","m":"B","h":"A","t":"838","p":"76.18"},
+"17":{"n":"MOHMMEDAFNAN MALEK","gr":"5419","e":"C","v":"B","g":"C","m":"C","h":"B","t":"704","p":"64.00"},
+"18":{"n":"MOHASAN PATHAN","gr":"5502","e":"B","v":"A","g":"B","m":"B","h":"A","t":"835","p":"75.91"},
+"19":{"n":"MOHAMMEDARHAN GHANCHI","gr":"5366","e":"A","v":"B","g":"B","m":"B","h":"B","t":"878","p":"79.82"},
+"20":{"n":"SAHILKHAN PATHAN","gr":"5311","e":"A","v":"B","g":"B","m":"B","h":"A","t":"803","p":"73.00"},
+"21":{"n":"ALKAF PATHAN","gr":"5306","e":"B","v":"B","g":"C","m":"B","h":"A","t":"750","p":"68.18"},
+"22":{"n":"KASIMALI PATHAN","gr":"5586","e":"C","v":"B","g":"C","m":"B","h":"B","t":"732","p":"66.55"},
+"23":{"n":"MOHAMMADJOYEB PATHAN","gr":"5301","e":"B","v":"B","g":"B","m":"B","h":"A","t":"826","p":"75.09"},
+"24":{"n":"AMANKHAN PATHAN","gr":"5307","e":"A","v":"A","g":"B","m":"B","h":"B","t":"878","p":"79.82"},
+"25":{"n":"ARYAN PATHAN","gr":"5254","e":"D","v":"C","g":"D","m":"C","h":"A","t":"636","p":"57.82"},
+"26":{"n":"ALTAMASH PATHAN","gr":"5298","e":"B","v":"B","g":"C","m":"B","h":"B","t":"793","p":"72.09"},
+"27":{"n":"FURKANKHAN PATHAN","gr":"5604","e":"A","v":"A","g":"B","m":"A","h":"A","t":"921","p":"83.73"},
+"28":{"n":"ABDULKABIR SHAIKH","gr":"5264","e":"B","v":"A","g":"C","m":"B","h":"B","t":"802","p":"72.91"},
+"29":{"n":"SAIFULLAHKHAN PATHAN","gr":"5260","e":"C","v":"C","g":"D","m":"C","h":"A","t":"621","p":"56.45"},
+"30":{"n":"FARIDKHA PATHAN","gr":"5233","e":"C","v":"B","g":"C","m":"C","h":"B","t":"724","p":"65.82"},
+"31":{"n":"ABDULAHADBAKSH SHAIKH","gr":"5235","e":"D","v":"C","g":"D","m":"C","h":"B","t":"613","p":"55.73"},
+"32":{"n":"MO KAIF PATHAN","gr":"5494","e":"C","v":"B","g":"D","m":"C","h":"A","t":"685","p":"62.27"},
+"33":{"n":"ARSHKHAN PATHAN","gr":"5245","e":"C","v":"B","g":"C","m":"C","h":"B","t":"709","p":"64.45"},
+"34":{"n":"MOHAMMADAFRAN PATHAN","gr":"5242","e":"A","v":"A","g":"B","m":"A","h":"B","t":"899","p":"81.73"},
+"35":{"n":"MOHAMMADHASSAN ANSARI","gr":"5289","e":"B","v":"B","g":"C","m":"B","h":"B","t":"753","p":"68.45"},
+"36":{"n":"SULTANALI PATHAN","gr":"5312","e":"B","v":"B","g":"B","m":"B","h":"B","t":"815","p":"74.09"},
+"37":{"n":"SHAHIL PATHAN","gr":"5412","e":"B","v":"B","g":"B","m":"B","h":"B","t":"837","p":"76.09"},
+"38":{"n":"JAIDABDULLAKHAN KHAN","gr":"5572","e":"A","v":"A","g":"B","m":"A","h":"A","t":"894","p":"81.27"},
+"39":{"n":"MOHAMMADAFWAN PATHAN","gr":"5258","e":"C","v":"B","g":"C","m":"C","h":"B","t":"704","p":"64.00"},
+"40":{"n":"MAHAMADJABIR SHAIKH","gr":"5243","e":"C","v":"B","g":"C","m":"B","h":"B","t":"737","p":"67.00"},
+"41":{"n":"MOHAMMADIDULHASAN PATHAN","gr":"5255","e":"A","v":"A","g":"B","m":"A","h":"B","t":"905","p":"82.27"},
+"42":{"n":"SAFIKMOHAMMAD SHEKH","gr":"5329","e":"C","v":"B","g":"C","m":"B","h":"B","t":"702","p":"63.82"},
+"43":{"n":"MAHAMMADFEJAL DIWAN","gr":"5252","e":"D","v":"B","g":"C","m":"C","h":"B","t":"653","p":"59.36"},
+"44":{"n":"FAIZAN SHAIKH","gr":"5240","e":"B","v":"B","g":"B","m":"B","h":"B","t":"818","p":"74.36"},
+"45":{"n":"AHAD PATHAN","gr":"5251","e":"D","v":"B","g":"C","m":"C","h":"A","t":"666","p":"60.55"},
+"46":{"n":"MOHAMMEDHUSAIN SHAIKH","gr":"5250","e":"A","v":"A","g":"A","m":"A","h":"A","t":"937","p":"85.18"},
+"47":{"n":"NAWAZHUSAIN DIWAN","gr":"5469","e":"C","v":"B","g":"C","m":"C","h":"B","t":"721","p":"65.55"},
+"48":{"n":"NAVABKHAN PATHAN","gr":"5327","e":"A","v":"A","g":"B","m":"B","h":"B","t":"908","p":"82.55"}
+};
+
+function generateResult() {
+    const roll = document.getElementById('rollInput').value;
+    const card = document.getElementById('resultDisplay');
+    
+    if (studentData[roll]) {
+        card.style.display = "block";
+        const s = studentData[roll];
+        document.getElementById('nameLabel').innerText = s.n;
+        document.getElementById('rollLabel').innerText = roll;
+        document.getElementById('grLabel').innerText = s.gr;
+        document.getElementById('totalLabel').innerText = s.t;
+        document.getElementById('percLabel').innerText = s.p;
+        
+        let finalGrade = "C";
+        if(s.p >= 80) finalGrade = "A"; else if(s.p >= 65) finalGrade = "B";
+        document.getElementById('gradeLabel').innerText = finalGrade;
+
+        const subjectList = [
+            {nm: "અંગ્રેજી (English)", k: "e"},
+            {nm: "પર્યાવરણ (EVS)", k: "v"},
+            {nm: "ગુજરાતી (Gujarati)", k: "g"},
+            {nm: "ગણિત (Maths)", k: "m"},
+            {nm: "હિન્દી (Hindi)", k: "h"}
+        ];
+
+        let rowsHtml = "";
+        subjectList.forEach(subj => {
+            rowsHtml += `<tr><td>${subj.nm}</td><td>${s[subj.k]}</td><td>${s[subj.k]}</td><td>${s[subj.k]}</td></tr>`;
+        });
+        document.getElementById('gradeRows').innerHTML = rowsHtml;
+    } else {
+        alert("મહેરબાની કરીને 1 થી 48 ની વચ્ચે કોઈ પણ સાચો રોલ નંબર નાખો.");
+        card.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
